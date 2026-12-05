@@ -26,6 +26,10 @@ MODULE_LABELS = {
     "violate_record": "违规记录",
     "volunteer_team": "志愿者队伍",
     "propaganda_camp": "宣传行动",
+    "exercise_reissue": "演练补签批次",
+    "exercise_cert": "演练通过证明",
+    "grade_correction": "成绩改判",
+    "volunteer_roster": "志愿值班排班",
 }
 
 # 跨模块数据链路定义
@@ -53,6 +57,10 @@ LINK_CHAINS = {
     "管理链路": {
         "desc": "培训演练 + 违规记录 + 志愿者队伍 + 宣传行动",
         "steps": ["training_exercise", "violate_record", "volunteer_team", "propaganda_camp"],
+    },
+    "资质链路": {
+        "desc": "培训演练 → 补签批次 → 演练通过证明 → 成绩改判 → 志愿值班排班",
+        "steps": ["training_exercise", "exercise_reissue", "exercise_cert", "grade_correction", "volunteer_roster"],
     },
 }
 

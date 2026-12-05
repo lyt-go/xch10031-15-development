@@ -68,6 +68,33 @@ npm run dev
 | 违规记录 | `violate_record` | 查处档案 | 违规行为、违规地点、违规人员 |
 | 志愿者队伍 | `volunteer_team` | 志愿档案 | 队伍名称、负责人、队伍人数 |
 | 经费支出 | `fund_expend` | 经费台账 | 支出项目、资金来源、预算金额 |
+| 演练补签批次 | `exercise_reissue` | 补签批次 | 批次号、演练名称、资格项目、补签队员 |
+| 演练通过证明 | `exercise_cert` | 通过证明 | 证明号、队员、资格项目、成绩、来源 |
+| 成绩改判 | `grade_correction` | 改判单 | 改判单号、队员、原成绩、改判成绩、经办教官、复核员 |
+| 志愿值班排班 | `volunteer_roster` | 值班排班 | 班次编号、队员、证明号、使用时成绩、排班责任 |
+
+## 演练补签办理
+
+`frontend/src/views/ReissueDeskView.vue`（导航"演练补签办理"）提供批量补签、成绩改判、
+排班核验与证明追溯四个工作区，专用接口位于 `backend/app/routers/reissue.py`，
+业务规则集中在 `app/services/exercise_reissue.py`、`grade_correction.py`、
+`exercise_cert.py`、`volunteer_roster.py`：
+
+- 批量补签只适用于批次指定演练、且有该场该资格成绩档案的队员；逐人准备、逐人签发。
+- 成绩改判须复核员确认后教官才能签最终结果；确认响应可被暂扣，暂扣期间改判不生效、
+  不公示为生效成绩，也不阻塞补签批次内其余人员的准备与签发。
+- 同一队员同一场次同一资格只有一份当前可用于排班的通过证明；签发新证时旧证自动留档
+  （保留证明号、使用时成绩、排班责任），已留档旧证不得再用于排班。
+- 志愿队伍排班按证明号核验：改判待确认的证明暂扣新班次；核验通过留存使用时成绩快照，
+  拒收也留痕。按证明号可追溯使用班次、改判经办人与仍有效的后续证明。
+
+验收剧本（覆盖"三人补签 + 周队员改判暂扣 + 两人凭新证排班"全流程）：
+
+```bash
+cd backend
+rm -rf runtime && ./run.sh            # 干净 seed 启动后端
+.venv/bin/python -I scripts/demo_reissue_flow.py
+```
 
 ## 约定
 
